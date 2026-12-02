@@ -1,5 +1,5 @@
 // Eksempeldata for Lia Hageby. Priser er i millioner kroner.
-// foran = hvor mange med lengre ansiennitet som vil ha samme bolig
+// foran = hvor mange som står foran i køen og vil ha samme bolig
 const boliger = [
   { id: "1A", etasje: 1, rom: 2, kvm: 48, pris: 3.25, markedspris: 3.80, sol: "Morgen", utsikt: "Gårdsrom", foran: 1, interesserte: 5 },
   { id: "1B", etasje: 1, rom: 3, kvm: 66, pris: 4.10, markedspris: 4.85, sol: "Ettermiddag", utsikt: "Lekeplass", foran: 0, interesserte: 3 },
