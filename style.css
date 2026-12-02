@@ -372,3 +372,34 @@ th {
   font-size: 13px;
   color: #666;
 }
+
+/* Filter over bygget */
+.filter {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.filter label {
+  flex: 1;
+  font-size: 13px;
+  color: #666;
+}
+
+.filter select {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 2px;
+  font-size: 15px;
+  border: 2px solid #333;
+  border-radius: 8px;
+  background-color: white;
+  padding: 0 4px;
+}
+
+/* Valgt filter blir grønt */
+.filter select.aktiv {
+  background-color: #b9e6c4;
+  font-weight: bold;
+}
