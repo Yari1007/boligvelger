@@ -45,6 +45,17 @@
   <section class="skjerm" id="skjerm-bygg">
     <h1>Lia Hageby</h1>
     <p class="graa">Grønne vinduer er ledige. Trykk på et vindu for å se leiligheten, eller på etasjen for å se alle ledige der.</p>
+    <div class="filter" id="filter">
+      <label>Sol
+        <select id="filterSol"><option value="">Alle</option></select>
+      </label>
+      <label>Utsikt
+        <select id="filterUtsikt"><option value="">Alle</option></select>
+      </label>
+      <label>Etasje
+        <select id="filterEtasje"><option value="">Alle</option></select>
+      </label>
+    </div>
     <div class="bygg" id="bygg"></div>
     <div class="bakke"></div>
     <div id="leilighetListe"></div>
@@ -127,6 +138,7 @@
 
 <script src="data.js"></script>
 <script src="script.js"></script>
+<script src="filter.js"></script>
 <script src="eier.js"> </script>
 </body>
 </html>
