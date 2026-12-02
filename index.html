@@ -1,275 +1,127 @@
 <!DOCTYPE html>
 <html lang="no">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Boligvelgeren prototype</title>
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#f2f2f2,#1b1b1b);--card:light-dark(#fff,#262626);--ink:light-dark(#1d1d1d,#eee);--mut:light-dark(#666,#aaa);--line:light-dark(#333,#bbb);--fill:light-dark(#e9e9e9,#3a3a3a);--btn:light-dark(#b9e6c4,#2f6b42);--sel:light-dark(#d6f2dd,#24452f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-.phone{max-width:400px;margin:0 auto;min-height:100%;background:var(--card);display:flex;flex-direction:column}
-@media(min-width:600px){body{padding:24px 0}.phone{min-height:780px;border:2px solid var(--line);border-radius:28px;overflow:hidden}}
-.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;border-bottom:1.5px solid var(--line)}
-.top b{font-size:17px}
-.screen{flex:1;padding:16px;display:none}
-.screen.on{display:block}
-h1{font-size:22px;line-height:1.2;margin:4px 0 12px}
-h2{font-size:17px;margin:18px 0 8px}
-p{margin:0 0 10px}
-.mut{color:var(--mut);font-size:14px}
-.box{border:1.5px solid var(--line);border-radius:8px;padding:12px;margin-bottom:10px}
-.grey{background:var(--fill)}
-button{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer}
-button.go{background:var(--btn);font-weight:600}
-button:disabled{opacity:.45;cursor:default}
-button:focus-visible{outline:3px solid #2a7;outline-offset:2px}
-.wide{width:100%;margin-top:8px}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.row>button{flex:1}
-.link{background:none;border:0;padding:4px;min-height:auto;text-decoration:underline;color:var(--ink)}
-.sms{background:var(--fill);border-radius:16px 16px 16px 4px;padding:12px 14px;max-width:85%;margin:8px 0}
-.lockt{font-size:44px;font-weight:300;text-align:center;margin:28px 0 2px}
-.step{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
-.num{flex:none;width:28px;height:28px;border:1.5px solid var(--line);border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px}
-.bygg{border:2px solid var(--line);border-radius:6px 6px 0 0;margin:4px auto 0;max-width:260px}
-.etg{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;border-bottom:1.5px solid var(--line);border-radius:0;background:var(--card);padding:8px 12px}
-.etg:last-child{border-bottom:0}
-.etg.valgt{background:var(--sel);font-weight:700}
-.vinduer{display:flex;gap:6px}
-.vinduer i{width:16px;height:14px;border:1.5px solid var(--line);display:block}
-.vinduer i.ledig{background:#7fd197}
-.bakke{max-width:300px;margin:0 auto 12px;border-top:3px solid var(--line)}
-.leil{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;margin-bottom:8px}
-.plan{display:grid;grid-template-columns:2fr 1fr;grid-auto-rows:44px;gap:0;border:2px solid var(--line);margin-bottom:6px;font-size:12px}
-.plan div{border:1px solid var(--line);display:grid;place-items:center;color:var(--mut)}
-.plan .stue{grid-row:1/-1}
-table{width:100%;border-collapse:collapse;font-size:14px}
-td,th{border-bottom:1px solid var(--fill);padding:7px 4px;text-align:left;vertical-align:top}
-th{font-weight:600}
-.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
-.g{background:#2fa84f}.y{background:#e8b923}.r{background:#d64541}
-.fav{display:flex;gap:10px;align-items:center}
-.fav input{width:22px;height:22px;flex:none}
-.rank{display:flex;align-items:center;gap:8px}
-.rank .pos{font-weight:700;width:22px;flex:none}
-.rank .info{flex:1}
-.rank .pil{display:flex;flex-direction:column;gap:4px}
-.rank .pil button{min-height:34px;padding:2px 10px}
-.top3{background:var(--sel)}
-.skille{border-top:1.5px dashed var(--line);margin:6px 0 10px;padding-top:6px}
-.foot{padding:10px 16px;border-top:1px solid var(--fill);display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut)}
-.badge{border:1.5px solid var(--line);border-radius:20px;padding:2px 10px;font-size:14px;white-space:nowrap}
-.ok{font-size:46px;text-align:center;margin:20px 0 0}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boligvelgeren prototype</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="phone">
-  <div class="top" id="topbar"><b>EIER Boligvelger</b><button class="badge" id="favknapp" type="button">Favoritter (0)</button></div>
+<div class="telefon">
 
-  <section class="screen on" id="s-sms">
-    <div class="lockt">09:41</div>
-    <p class="mut" style="text-align:center">torsdag 26. november</p>
+  <div class="toppmeny" id="toppmeny">
+    <b>EIER Boligvelger</b>
+    <button class="merke" id="favorittKnapp" type="button">Favoritter (0)</button>
+  </div>
+
+  <!-- Skjerm 1: SMS fra EIER -->
+  <section class="skjerm vises" id="skjerm-sms">
+    <div class="klokke">09:41</div>
+    <p class="graa midtstilt">torsdag 26. november</p>
     <h2>Meldinger</h2>
-    <p class="mut">EIER</p>
+    <p class="graa">EIER</p>
     <div class="sms">Hei! Nå kan du velge bolig i Lia Hageby. Fristen er 8. desember kl. 12. Åpne boligvelgeren her:</div>
-    <button class="go wide" id="b-sms" type="button">Åpne boligvelgeren</button>
+    <button class="gronn bred" id="knappApne" type="button">Åpne boligvelgeren</button>
   </section>
 
-  <section class="screen" id="s-info">
+  <!-- Skjerm 2: Slik fungerer valget -->
+  <section class="skjerm" id="skjerm-info">
     <h1>Slik fungerer valget</h1>
-    <div class="step"><span class="num">1</span><p>Se på boligene og lagre de du liker.</p></div>
-    <div class="step"><span class="num">2</span><p>Ranger favorittene dine. Nr 1 er den du helst vil ha.</p></div>
-    <div class="step"><span class="num">3</span><p>Send inn før fristen 8. desember.</p></div>
-    <div class="box grey">
+    <div class="steg"><span class="nummer">1</span><p>Se på boligene og lagre de du liker.</p></div>
+    <div class="steg"><span class="nummer">2</span><p>Ranger favorittene dine. Nr 1 er den du helst vil ha.</p></div>
+    <div class="steg"><span class="nummer">3</span><p>Send inn før fristen 8. desember.</p></div>
+    <div class="boks gratt">
       <p><b>Din ansiennitet: 3 år og 2 mnd</b></p>
-      <p class="mut">Boligene fordeles etter ansiennitet. Har noen lengre ansiennitet enn deg og vil ha samme bolig, står de foran deg i køen. Derfor lønner det seg å ha flere favoritter.</p>
+      <p class="graa">Boligene fordeles etter ansiennitet. Har noen lengre ansiennitet enn deg og vil ha samme bolig, står de foran deg i køen. Derfor lønner det seg å ha flere favoritter.</p>
     </div>
-    <button class="go wide" id="b-start" type="button">Start</button>
+    <button class="gronn bred" id="knappStart" type="button">Start</button>
   </section>
 
-  <section class="screen" id="s-bygg">
+  <!-- Skjerm 3: Bygget -->
+  <section class="skjerm" id="skjerm-bygg">
     <h1>Lia Hageby</h1>
-    <p class="mut">Trykk på en etasje for å se ledige leiligheter. Grønne vinduer er ledige.</p>
+    <p class="graa">Trykk på en etasje for å se ledige leiligheter. Grønne vinduer er ledige.</p>
     <div class="bygg" id="bygg"></div>
     <div class="bakke"></div>
-    <div id="liste"></div>
+    <div id="leilighetListe"></div>
   </section>
 
-  <section class="screen" id="s-bolig">
-    <button class="link" id="b-tilbake" type="button">&lt; Tilbake til bygget</button>
-    <h1 id="b-tittel"></h1>
-    <div class="plan" id="b-plan"></div>
-    <p class="mut" style="margin-bottom:12px">Plantegning (forenklet)</p>
-    <div id="b-fakta"></div>
-    <div class="row"><button class="go" id="b-lagre" type="button">Lagre</button><button id="b-tilfav" type="button">Se favoritter</button></div>
+  <!-- Skjerm 4: Boligkort -->
+  <section class="skjerm" id="skjerm-bolig">
+    <button class="lenke" id="knappTilbakeBygg" type="button">&lt; Tilbake til bygget</button>
+    <h1 id="boligTittel"></h1>
+    <div class="plantegning" id="plantegning"></div>
+    <p class="graa">Plantegning (forenklet)</p>
+    <div id="boligFakta"></div>
+    <div class="rad">
+      <button class="gronn" id="knappLagre" type="button">Lagre</button>
+      <button id="knappSeFavoritter" type="button">Se favoritter</button>
+    </div>
   </section>
 
-  <section class="screen" id="s-fav">
+  <!-- Skjerm 5: Favoritter -->
+  <section class="skjerm" id="skjerm-favoritter">
     <h1>Mine favoritter</h1>
-    <p class="mut" id="fav-tips">Huk av 2 boliger for å sammenligne dem.</p>
-    <div id="fav-liste"></div>
-    <div class="row"><button id="b-samm" type="button">Sammenlign 2</button><button class="go" id="b-ranger" type="button">Ranger topp 3</button></div>
-    <button class="link" id="b-merbolig" type="button">Se flere boliger</button>
+    <p class="graa">Huk av 2 boliger for å sammenligne dem.</p>
+    <div id="favorittListe"></div>
+    <div class="rad">
+      <button id="knappSammenlign" type="button">Sammenlign 2</button>
+      <button class="gronn" id="knappRanger" type="button">Ranger topp 3</button>
+    </div>
+    <button class="lenke" id="knappFlereBoliger" type="button">Se flere boliger</button>
   </section>
 
-  <section class="screen" id="s-samm">
-    <button class="link" id="b-sammtilbake" type="button">&lt; Tilbake til favoritter</button>
+  <!-- Skjerm 6: Sammenligning -->
+  <section class="skjerm" id="skjerm-sammenlign">
+    <button class="lenke" id="knappTilbakeFavoritter" type="button">&lt; Tilbake til favoritter</button>
     <h1>Sammenligning</h1>
-    <div style="overflow-x:auto"><table id="samm-tab"></table></div>
+    <div class="tabell-ramme"><table id="sammenlignTabell"></table></div>
   </section>
 
-  <section class="screen" id="s-rang">
+  <!-- Skjerm 7: Rangering -->
+  <section class="skjerm" id="skjerm-rangering">
     <h1>Ranger favorittene</h1>
-    <p class="mut">Flytt boligene opp og ned med pilene. De 3 øverste blir sendt inn.</p>
-    <div id="rang-liste"></div>
-    <p class="mut"><span class="dot g"></span>god sjanse <span class="dot y"></span>middels <span class="dot r"></span>liten</p>
-    <button class="go wide" id="b-neste" type="button">Neste</button>
+    <p class="graa">Flytt boligene opp og ned med pilene. De 3 øverste blir sendt inn.</p>
+    <div id="rangeringListe"></div>
+    <p class="graa"><span class="prikk gronnPrikk"></span>god sjanse <span class="prikk gulPrikk"></span>middels <span class="prikk rodPrikk"></span>liten</p>
+    <button class="gronn bred" id="knappNeste" type="button">Neste</button>
   </section>
 
-  <section class="screen" id="s-opps">
+  <!-- Skjerm 8: Oppsummering -->
+  <section class="skjerm" id="skjerm-oppsummering">
     <h1>Oppsummering</h1>
-    <div id="opps-liste"></div>
+    <div id="oppsummeringListe"></div>
     <h2>Dette binder du deg til</h2>
-    <div class="box">
+    <div class="boks">
       <p>Får du tildelt en av disse boligene, har du forpliktet deg til å kjøpe den.</p>
       <p>Bygget skal etter planen stå ferdig høsten 2028.</p>
-      <p style="margin:0">Du betaler 10 % egenkapital når kontrakten signeres.</p>
+      <p>Du betaler 10 % egenkapital når kontrakten signeres.</p>
     </div>
-    <p class="mut">Frist for å sende inn: 8. desember kl. 12. Du kan endre rangeringen frem til fristen.</p>
-    <div class="row"><button id="b-endre" type="button">Endre</button><button class="go" id="b-send" type="button">Send inn</button></div>
+    <p class="graa">Frist for å sende inn: 8. desember kl. 12. Du kan endre rangeringen frem til fristen.</p>
+    <div class="rad">
+      <button id="knappEndre" type="button">Endre</button>
+      <button class="gronn" id="knappSendInn" type="button">Send inn</button>
+    </div>
   </section>
 
-  <section class="screen" id="s-kvitt">
-    <div class="ok">✓</div>
-    <h1 style="text-align:center">Mottatt</h1>
-    <p class="mut" style="text-align:center" id="kvitt-tid"></p>
-    <div class="box" id="kvitt-liste"></div>
+  <!-- Skjerm 9: Kvittering -->
+  <section class="skjerm" id="skjerm-kvittering">
+    <div class="hake">✓</div>
+    <h1 class="midtstilt">Mottatt</h1>
+    <p class="graa midtstilt" id="kvitteringTid"></p>
+    <div class="boks" id="kvitteringListe"></div>
     <h2>Hva skjer nå?</h2>
     <p>Boligene fordeles 15. desember. Du får SMS med hvilken bolig du har fått, eller beskjed om at du ikke fikk noen denne gangen.</p>
-    <button class="wide" id="b-endrerang" type="button">Endre rangering (frem til 8. des.)</button>
+    <button class="bred" id="knappEndreRangering" type="button">Endre rangering (frem til 8. des.)</button>
   </section>
 
-  <div class="foot"><span>Prototype v1. Boliger, priser og tall er eksempler.</span><button class="link" id="b-reset" type="button">Start på nytt</button></div>
+  <div class="bunn">
+    <span>Prototype v1. Boliger, priser og tall er eksempler.</span>
+    <button class="lenke" id="knappStartPaaNytt" type="button">Start på nytt</button>
+  </div>
 </div>
 
-<script>
-{
-const B=[
- {id:'1A',e:1,rom:2,kvm:48,pris:3.25,mp:3.80,sol:'Morgen',ut:'Gårdsrom',foran:1,av:5},
- {id:'1B',e:1,rom:3,kvm:66,pris:4.10,mp:4.85,sol:'Ettermiddag',ut:'Lekeplass',foran:0,av:3},
- {id:'2A',e:2,rom:2,kvm:50,pris:3.40,mp:4.00,sol:'Morgen',ut:'Gårdsrom',foran:2,av:6},
- {id:'2C',e:2,rom:4,kvm:82,pris:5.30,mp:6.20,sol:'Hele dagen',ut:'Skogen',foran:4,av:9},
- {id:'3B',e:3,rom:3,kvm:68,pris:4.40,mp:5.20,sol:'Kveld',ut:'Mot vest',foran:1,av:8},
- {id:'3C',e:3,rom:2,kvm:52,pris:3.60,mp:4.25,sol:'Morgen',ut:'Gate',foran:0,av:2},
- {id:'4A',e:4,rom:3,kvm:70,pris:4.75,mp:5.60,sol:'Kveld',ut:'Fjorden',foran:6,av:14},
- {id:'4B',e:4,rom:3,kvm:68,pris:4.60,mp:5.45,sol:'Kveld',ut:'Mot vest',foran:3,av:12},
- {id:'5A',e:5,rom:4,kvm:90,pris:6.20,mp:7.40,sol:'Hele dagen',ut:'Fjorden',foran:9,av:15}
-];
-const ETG=[5,4,3,2,1], VINDU=3;
-let fav=[], rang=[], valgtEtg=null, aktiv=null, kryss=[];
-const $=id=>document.getElementById(id);
-const kr=m=>m.toFixed(2).replace('.',',').replace(/,?0+$/,'')+' mill';
-const spar=b=>Math.round((b.mp-b.pris)*1000)*1000;
-const tall=n=>n.toLocaleString('nb-NO')+' kr';
-const sjanse=b=>b.foran===0?['g','god sjanse']:b.foran<=3?['y','middels sjanse']:['r','liten sjanse'];
-const plass=b=>'Du er nr '+(b.foran+1)+' av '+b.av+' interesserte';
-const finn=id=>B.find(b=>b.id===id);
-
-function vis(id){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
-  $('topbar').style.display=(id==='s-sms')?'none':'flex';
-  window.scrollTo(0,0);
-}
-function oppdaterFav(){$('favknapp').textContent='Favoritter ('+fav.length+')'}
-
-function tegnBygg(){
-  $('bygg').innerHTML=ETG.map(e=>{
-    const led=B.filter(b=>b.e===e).length;
-    const v=Array.from({length:VINDU},(_,i)=>'<i class="'+(i<led?'ledig':'')+'"></i>').join('');
-    return '<button type="button" class="etg'+(valgtEtg===e?' valgt':'')+'" data-e="'+e+'"><span>'+e+'. etg</span><span class="vinduer">'+v+'</span></button>';
-  }).join('');
-  const l=valgtEtg?B.filter(b=>b.e===valgtEtg):[];
-  $('liste').innerHTML=valgtEtg?'<h2>Ledige i '+valgtEtg+'. etasje</h2>'+l.map(b=>
-    '<button type="button" class="leil" data-id="'+b.id+'"><span><b>Leil. '+b.id+'</b><br><span class="mut">'+b.rom+' rom, '+b.kvm+' kvm</span></span><span>'+kr(b.pris)+(fav.includes(b.id)?'<br><span class="mut">Lagret</span>':'')+'</span></button>').join(''):'';
-}
-
-function visBolig(id){
-  aktiv=finn(id); const b=aktiv, s=sjanse(b);
-  $('b-tittel').textContent='Leilighet '+b.id;
-  const sov=b.rom-1;
-  $('b-plan').innerHTML='<div class="stue">Stue/kjøkken</div>'+Array.from({length:sov},(_,i)=>'<div>Sov'+(sov>1?' '+(i+1):'')+'</div>').join('')+'<div>Bad</div>';
-  $('b-fakta').innerHTML='<table>'+
-   '<tr><td>Størrelse</td><td><b>'+b.rom+' rom, '+b.kvm+' kvm, '+b.e+'. etg</b></td></tr>'+
-   '<tr><td>Markedspris</td><td>'+kr(b.mp)+'</td></tr>'+
-   '<tr><td>Din pris</td><td><b>'+kr(b.pris)+'</b></td></tr>'+
-   '<tr><td>Du sparer</td><td><b>ca. '+tall(spar(b))+'</b></td></tr>'+
-   '<tr><td>Sol</td><td>'+b.sol+'</td></tr>'+
-   '<tr><td>Utsikt</td><td>'+b.ut+'</td></tr>'+
-   '<tr><td>Kø</td><td><span class="dot '+s[0]+'"></span>'+plass(b)+'</td></tr></table>';
-  $('b-lagre').textContent=fav.includes(b.id)?'Lagret ♥':'Lagre ♡';
-  vis('s-bolig');
-}
-
-function visFav(){
-  kryss=kryss.filter(id=>fav.includes(id));
-  $('fav-liste').innerHTML=fav.length?fav.map(id=>{const b=finn(id),s=sjanse(b);
-    return '<label class="box fav"><input type="checkbox" data-id="'+id+'"'+(kryss.includes(id)?' checked':'')+'><span><b>Leil. '+id+'</b>, '+b.rom+' rom, '+b.kvm+' kvm, '+kr(b.pris)+'<br><span class="mut"><span class="dot '+s[0]+'"></span>'+plass(b)+'</span></span></label>';}).join(''):'<div class="box grey">Du har ikke lagret noen boliger ennå.</div>';
-  $('b-samm').disabled=kryss.length!==2;
-  $('b-ranger').disabled=fav.length===0;
-  vis('s-fav');
-}
-
-function visSamm(){
-  const [a,b]=kryss.map(finn);
-  const rader=[['Etasje',x=>x.e+'. etg'],['Rom',x=>x.rom],['Størrelse',x=>x.kvm+' kvm'],['Din pris',x=>kr(x.pris)],['Markedspris',x=>kr(x.mp)],['Du sparer',x=>'ca. '+tall(spar(x))],['Pris per kvm',x=>Math.round(x.pris*1e6/x.kvm).toLocaleString('nb-NO')+' kr'],['Sol',x=>x.sol],['Utsikt',x=>x.ut],['Kø',x=>'nr '+(x.foran+1)+' av '+x.av]];
-  $('samm-tab').innerHTML='<tr><th></th><th>Leil. '+a.id+'</th><th>Leil. '+b.id+'</th></tr>'+rader.map(r=>'<tr><td class="mut">'+r[0]+'</td><td>'+r[1](a)+'</td><td>'+r[1](b)+'</td></tr>').join('');
-  vis('s-samm');
-}
-
-function visRang(){
-  rang=rang.filter(id=>fav.includes(id)); fav.forEach(id=>{if(!rang.includes(id))rang.push(id)});
-  $('rang-liste').innerHTML=rang.map((id,i)=>{const b=finn(id),s=sjanse(b);
-    return (i===3?'<div class="skille mut">Disse blir ikke sendt inn</div>':'')+
-    '<div class="box rank'+(i<3?' top3':'')+'"><span class="pos">'+(i+1)+'</span><span class="info"><b>Leil. '+id+'</b>, '+kr(b.pris)+'<br><span class="mut"><span class="dot '+s[0]+'"></span>'+plass(b)+'</span></span><span class="pil"><button type="button" data-opp="'+i+'" aria-label="Flytt opp"'+(i===0?' disabled':'')+'>▲</button><button type="button" data-ned="'+i+'" aria-label="Flytt ned"'+(i===rang.length-1?' disabled':'')+'>▼</button></span></div>';}).join('');
-  vis('s-rang');
-}
-
-function topp(){return rang.slice(0,3).map(finn)}
-function visOpps(){
-  $('opps-liste').innerHTML=topp().map((b,i)=>'<div class="box"><b>'+(i+1)+'. Leil. '+b.id+'</b>, '+b.rom+' rom, '+b.kvm+' kvm<br>'+kr(b.pris)+', du sparer ca. '+tall(spar(b))+'<br><span class="mut"><span class="dot '+sjanse(b)[0]+'"></span>'+plass(b)+'</span></div>').join('');
-  vis('s-opps');
-}
-function visKvitt(){
-  const d=new Date();
-  $('kvitt-tid').textContent='Sendt inn '+d.toLocaleDateString('nb-NO')+' kl. '+d.toLocaleTimeString('nb-NO',{hour:'2-digit',minute:'2-digit'})+'. Kvittering er også sendt på SMS.';
-  $('kvitt-liste').innerHTML='<p><b>Din rangering</b></p>'+topp().map((b,i)=>'<p style="margin:0 0 4px">'+(i+1)+'. Leil. '+b.id+' ('+kr(b.pris)+')</p>').join('');
-  vis('s-kvitt');
-}
-
-$('b-sms').onclick=()=>vis('s-info');
-$('b-start').onclick=()=>{tegnBygg();vis('s-bygg')};
-$('bygg').onclick=e=>{const t=e.target.closest('[data-e]');if(t){valgtEtg=+t.dataset.e;tegnBygg()}};
-$('liste').onclick=e=>{const t=e.target.closest('[data-id]');if(t)visBolig(t.dataset.id)};
-$('b-tilbake').onclick=()=>{tegnBygg();vis('s-bygg')};
-$('b-lagre').onclick=()=>{const id=aktiv.id;fav=fav.includes(id)?fav.filter(x=>x!==id):fav.concat(id);oppdaterFav();$('b-lagre').textContent=fav.includes(id)?'Lagret ♥':'Lagre ♡'};
-$('b-tilfav').onclick=visFav;
-$('favknapp').onclick=visFav;
-$('fav-liste').onchange=e=>{const id=e.target.dataset.id;if(!id)return;kryss=e.target.checked?kryss.concat(id):kryss.filter(x=>x!==id);if(kryss.length>2){kryss.shift();}visFav()};
-$('b-samm').onclick=visSamm;
-$('b-sammtilbake').onclick=visFav;
-$('b-merbolig').onclick=()=>{tegnBygg();vis('s-bygg')};
-$('b-ranger').onclick=visRang;
-$('rang-liste').onclick=e=>{const t=e.target.closest('button');if(!t||t.disabled)return;const i=+(t.dataset.opp??t.dataset.ned),j=t.dataset.opp!==undefined?i-1:i+1;[rang[i],rang[j]]=[rang[j],rang[i]];visRang()};
-$('b-neste').onclick=visOpps;
-$('b-endre').onclick=visRang;
-$('b-send').onclick=visKvitt;
-$('b-endrerang').onclick=visRang;
-$('b-reset').onclick=()=>{fav=[];rang=[];kryss=[];valgtEtg=null;aktiv=null;oppdaterFav();vis('s-sms')};
-vis('s-sms');
-}
-</script>
+<script src="data.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
