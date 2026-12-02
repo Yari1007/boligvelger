@@ -1,0 +1,17 @@
+// Eksempeldata for Lia Hageby. Priser er i millioner kroner.
+// foran = hvor mange med lengre ansiennitet som vil ha samme bolig
+const boliger = [
+  { id: "1A", etasje: 1, rom: 2, kvm: 48, pris: 3.25, markedspris: 3.80, sol: "Morgen", utsikt: "Gårdsrom", foran: 1, interesserte: 5 },
+  { id: "1B", etasje: 1, rom: 3, kvm: 66, pris: 4.10, markedspris: 4.85, sol: "Ettermiddag", utsikt: "Lekeplass", foran: 0, interesserte: 3 },
+  { id: "2A", etasje: 2, rom: 2, kvm: 50, pris: 3.40, markedspris: 4.00, sol: "Morgen", utsikt: "Gårdsrom", foran: 2, interesserte: 6 },
+  { id: "2C", etasje: 2, rom: 4, kvm: 82, pris: 5.30, markedspris: 6.20, sol: "Hele dagen", utsikt: "Skogen", foran: 4, interesserte: 9 },
+  { id: "3B", etasje: 3, rom: 3, kvm: 68, pris: 4.40, markedspris: 5.20, sol: "Kveld", utsikt: "Mot vest", foran: 1, interesserte: 8 },
+  { id: "3C", etasje: 3, rom: 2, kvm: 52, pris: 3.60, markedspris: 4.25, sol: "Morgen", utsikt: "Gate", foran: 0, interesserte: 2 },
+  { id: "4A", etasje: 4, rom: 3, kvm: 70, pris: 4.75, markedspris: 5.60, sol: "Kveld", utsikt: "Fjorden", foran: 6, interesserte: 14 },
+  { id: "4B", etasje: 4, rom: 3, kvm: 68, pris: 4.60, markedspris: 5.45, sol: "Kveld", utsikt: "Mot vest", foran: 3, interesserte: 12 },
+  { id: "5A", etasje: 5, rom: 4, kvm: 90, pris: 6.20, markedspris: 7.40, sol: "Hele dagen", utsikt: "Fjorden", foran: 9, interesserte: 15 }
+];
+
+// Bygget har 5 etasjer og plass til 3 vinduer per etasje
+const etasjer = [5, 4, 3, 2, 1];
+const vinduerPerEtasje = 3;
