@@ -98,14 +98,16 @@ function tegnBygg() {
   let html = "";
 
   etasjer.forEach(function (etasje) {
-    const antallLedige = boliger.filter(function (bolig) {
+    // Ledige leiligheter i denne etasjen
+    const ledige = boliger.filter(function (bolig) {
       return bolig.etasje === etasje;
-    }).length;
+    });
 
+    // Ledige vinduer får navnet på leiligheten, f.eks 3B
     let vinduer = "";
     for (let i = 0; i < vinduerPerEtasje; i++) {
-      if (i < antallLedige) {
-        vinduer += '<span class="vindu ledig"></span>';
+      if (i < ledige.length) {
+        vinduer += '<span class="vindu ledig" data-id="' + ledige[i].id + '">' + ledige[i].id + "</span>";
       } else {
         vinduer += '<span class="vindu"></span>';
       }
@@ -398,6 +400,12 @@ document.getElementById("knappApne").addEventListener("click", function () {
 document.getElementById("knappStart").addEventListener("click", visBygg);
 
 document.getElementById("bygg").addEventListener("click", function (hendelse) {
+  // Trykk på et ledig vindu åpner boligkortet med en gang
+  const vindu = hendelse.target.closest("[data-id]");
+  if (vindu) {
+    visBolig(vindu.dataset.id);
+    return;
+  }
   const knapp = hendelse.target.closest("[data-etasje]");
   if (knapp) {
     valgtEtasje = Number(knapp.dataset.etasje);
