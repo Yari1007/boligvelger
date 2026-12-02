@@ -260,23 +260,50 @@ function visSammenligning() {
   const a = finnBolig(avkrysset[0]);
   const b = finnBolig(avkrysset[1]);
 
+  // Hver rad: navn, tekst for a, tekst for b, tall for a, tall for b, hva som er best
+  // "lav" = lavest er best, "hoy" = høyest er best, "" = ingen er best
   const rader = [
-    ["Etasje", a.etasje + ". etg", b.etasje + ". etg"],
-    ["Rom", a.rom, b.rom],
-    ["Størrelse", a.kvm + " kvm", b.kvm + " kvm"],
-    ["Din pris", formaterPris(a.pris), formaterPris(b.pris)],
-    ["Markedspris", formaterPris(a.markedspris), formaterPris(b.markedspris)],
-    ["Du sparer", "ca. " + formaterKroner(beregnBesparelse(a)), "ca. " + formaterKroner(beregnBesparelse(b))],
-    ["Pris per kvm", prisPerKvm(a), prisPerKvm(b)],
-    ["Sol", a.sol, b.sol],
-    ["Utsikt", a.utsikt, b.utsikt],
-    ["Kø", "nr " + (a.foran + 1) + " av " + a.interesserte, "nr " + (b.foran + 1) + " av " + b.interesserte]
+    ["Etasje", a.etasje + ". etg", b.etasje + ". etg", a.etasje, b.etasje, ""],
+    ["Rom", a.rom, b.rom, a.rom, b.rom, "hoy"],
+    ["Størrelse", a.kvm + " kvm", b.kvm + " kvm", a.kvm, b.kvm, "hoy"],
+    ["Din pris", formaterPris(a.pris), formaterPris(b.pris), a.pris, b.pris, "lav"],
+    ["Markedspris", formaterPris(a.markedspris), formaterPris(b.markedspris), a.markedspris, b.markedspris, ""],
+    ["Du sparer", "ca. " + formaterKroner(beregnBesparelse(a)), "ca. " + formaterKroner(beregnBesparelse(b)), beregnBesparelse(a), beregnBesparelse(b), "hoy"],
+    ["Pris per kvm", prisPerKvm(a), prisPerKvm(b), a.pris / a.kvm, b.pris / b.kvm, "lav"],
+    ["Sol", a.sol, b.sol, a.sol, b.sol, ""],
+    ["Utsikt", a.utsikt, b.utsikt, a.utsikt, b.utsikt, ""],
+    ["Kø", "nr " + (a.foran + 1) + " av " + a.interesserte, "nr " + (b.foran + 1) + " av " + b.interesserte, a.foran, b.foran, "lav"]
   ];
 
   let html = "<tr><th></th><th>Leil. " + a.id + "</th><th>Leil. " + b.id + "</th></tr>";
+
   rader.forEach(function (rad) {
-    html += '<tr><td class="graa">' + rad[0] + "</td><td>" + rad[1] + "</td><td>" + rad[2] + "</td></tr>";
+    let klasseA = "";
+    let klasseB = "";
+    let klasseRad = "";
+
+    if (rad[3] === rad[4]) {
+      // Like verdier blir grå
+      klasseRad = ' class="lik"';
+    } else if (rad[5] === "lav") {
+      if (rad[3] < rad[4]) {
+        klasseA = ' class="best"';
+      } else {
+        klasseB = ' class="best"';
+      }
+    } else if (rad[5] === "hoy") {
+      if (rad[3] > rad[4]) {
+        klasseA = ' class="best"';
+      } else {
+        klasseB = ' class="best"';
+      }
+    }
+
+    html += "<tr" + klasseRad + '><td class="graa">' + rad[0] +
+      "</td><td" + klasseA + ">" + rad[1] +
+      "</td><td" + klasseB + ">" + rad[2] + "</td></tr>";
   });
+
   document.getElementById("sammenlignTabell").innerHTML = html;
   visSkjerm("skjerm-sammenlign");
 }
