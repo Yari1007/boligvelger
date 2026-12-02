@@ -403,3 +403,21 @@ th {
   background-color: #b9e6c4;
   font-weight: bold;
 }
+
+/* Sammenligning: beste verdi og like rader */
+#sammenlignTabell {
+ table-layout: fixed;
+}
+#sammenlignTabell th:first-child {
+ width: 30%;
+}
+#sammenlignTabell td {
+ word-wrap: break-word;
+}
+#sammenlignTabell td.best {
+ background-color: #d6f2dd;
+ font-weight: bold;
+}
+#sammenlignTabell tr.lik td {
+ color: #707070;
+}
