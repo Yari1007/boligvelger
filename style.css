@@ -1,0 +1,369 @@
+/* Felles stil for prototypen */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #f2f2f2;
+  color: #1d1d1d;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+/* Rammen rundt "telefonen" */
+.telefon {
+  max-width: 400px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+}
+
+/* På PC vises prototypen som en telefon midt på skjermen */
+@media (min-width: 600px) {
+  body {
+    padding: 24px 0;
+  }
+  .telefon {
+    min-height: 780px;
+    border: 2px solid #333;
+    border-radius: 28px;
+    overflow: hidden;
+  }
+}
+
+.toppmeny {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 2px solid #333;
+}
+
+.toppmeny b {
+  font-size: 17px;
+}
+
+/* Bare skjermen med klassen "vises" er synlig */
+.skjerm {
+  flex: 1;
+  padding: 16px;
+  display: none;
+}
+
+.skjerm.vises {
+  display: block;
+}
+
+h1 {
+  font-size: 22px;
+  line-height: 1.2;
+  margin: 4px 0 12px;
+}
+
+h2 {
+  font-size: 17px;
+  margin: 18px 0 8px;
+}
+
+p {
+  margin: 0 0 10px;
+}
+
+.graa {
+  color: #666;
+  font-size: 14px;
+}
+
+.midtstilt {
+  text-align: center;
+}
+
+.boks {
+  border: 2px solid #333;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.gratt {
+  background-color: #e9e9e9;
+}
+
+/* Knapper */
+button {
+  font-family: inherit;
+  font-size: 16px;
+  color: #1d1d1d;
+  background-color: white;
+  border: 2px solid #333;
+  border-radius: 8px;
+  padding: 10px 14px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+button.gronn {
+  background-color: #b9e6c4;
+  font-weight: bold;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.bred {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.rad {
+  display: flex;
+  gap: 8px;
+}
+
+.rad button {
+  flex: 1;
+}
+
+.lenke {
+  background: none;
+  border: none;
+  padding: 4px;
+  min-height: auto;
+  font-size: inherit;
+  text-decoration: underline;
+}
+
+.merke {
+  border-radius: 20px;
+  padding: 2px 10px;
+  font-size: 14px;
+}
+
+/* SMS-skjermen */
+.klokke {
+  font-size: 44px;
+  text-align: center;
+  margin: 28px 0 2px;
+}
+
+.sms {
+  background-color: #e9e9e9;
+  border-radius: 16px 16px 16px 4px;
+  padding: 12px 14px;
+  max-width: 85%;
+  margin: 8px 0;
+}
+
+/* Stegene på "Slik fungerer valget" */
+.steg {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.nummer {
+  width: 28px;
+  height: 28px;
+  border: 2px solid #333;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 24px;
+  font-weight: bold;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+/* Bygget med etasjer og vinduer */
+.bygg {
+  max-width: 260px;
+  margin: 4px auto 0;
+  border: 2px solid #333;
+  border-radius: 6px 6px 0 0;
+}
+
+.etasje {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  border: none;
+  border-bottom: 2px solid #333;
+  border-radius: 0;
+  padding: 8px 12px;
+}
+
+.etasje:last-child {
+  border-bottom: none;
+}
+
+.etasje.valgt {
+  background-color: #d6f2dd;
+  font-weight: bold;
+}
+
+.vinduer {
+  display: flex;
+  gap: 6px;
+}
+
+.vindu {
+  width: 16px;
+  height: 14px;
+  border: 2px solid #333;
+}
+
+.vindu.ledig {
+  background-color: #7fd197;
+}
+
+.bakke {
+  max-width: 300px;
+  margin: 0 auto 12px;
+  border-top: 3px solid #333;
+}
+
+.leilighet {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 8px;
+}
+
+/* Forenklet plantegning på boligkortet */
+.plantegning {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-auto-rows: 44px;
+  border: 2px solid #333;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+
+.plantegning div {
+  border: 1px solid #333;
+  color: #666;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.plantegning .stue {
+  grid-row: 1 / -1;
+}
+
+/* Tabeller (boligkort og sammenligning) */
+.tabell-ramme {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+td,
+th {
+  border-bottom: 1px solid #e9e9e9;
+  padding: 7px 4px;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* Prikkene for sjanse */
+.prikk {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.gronnPrikk {
+  background-color: #2fa84f;
+}
+
+.gulPrikk {
+  background-color: #e8b923;
+}
+
+.rodPrikk {
+  background-color: #d64541;
+}
+
+/* Favoritter med avkrysning */
+.favoritt {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.favoritt input {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+/* Rangering */
+.rangering {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.plassnummer {
+  font-weight: bold;
+  width: 22px;
+}
+
+.rangering .info {
+  flex: 1;
+}
+
+.piler {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.piler button {
+  min-height: 34px;
+  padding: 2px 10px;
+}
+
+.topp3 {
+  background-color: #d6f2dd;
+}
+
+.skillelinje {
+  border-top: 2px dashed #333;
+  margin: 6px 0 10px;
+  padding-top: 6px;
+}
+
+/* Kvittering */
+.hake {
+  font-size: 46px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.bunn {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 16px;
+  border-top: 1px solid #e9e9e9;
+  font-size: 13px;
+  color: #666;
+}
