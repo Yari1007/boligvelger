@@ -155,6 +155,33 @@ function visBygg() {
 
 
 // ---------- Boligkortet ----------
+let bildeNr = 0;
+
+// Viser bildet med nummer bildeNr og hvem som har tatt det
+function visBilde() {
+  const bilde = bilder[bildeNr];
+  const img = document.getElementById("boligBilde");
+  img.src = bilde.fil;
+  img.alt = bilde.alt;
+  document.getElementById("bildeTekst").textContent =
+    "Bilde " + (bildeNr + 1) + " av " + bilder.length + ". Foto: " + bilde.fotograf + ", " + bilde.side + ". Eksempelbilder.";
+}
+
+function nesteBilde() {
+  bildeNr++;
+  if (bildeNr >= bilder.length) {
+    bildeNr = 0;
+  }
+  visBilde();
+}
+
+function forrigeBilde() {
+  bildeNr--;
+  if (bildeNr < 0) {
+    bildeNr = bilder.length - 1;
+  }
+  visBilde();
+}
 
 function visBolig(id) {
   aktivBolig = finnBolig(id);
@@ -184,7 +211,10 @@ function visBolig(id) {
     "<tr><td>Utsikt</td><td>" + bolig.utsikt + "</td></tr>" +
     "<tr><td>Kø</td><td>" + lagPrikk(bolig) + plassIKo(bolig) + "</td></tr>" +
     "</table>";
-
+      // Starter alltid på første bilde
+  bildeNr = 0;
+  visBilde();
+  
   oppdaterLagreKnapp();
   visSkjerm("skjerm-bolig");
 }
@@ -456,6 +486,8 @@ document.getElementById("leilighetListe").addEventListener("click", function (he
 
 document.getElementById("knappTilbakeBygg").addEventListener("click", visBygg);
 document.getElementById("knappLagre").addEventListener("click", lagreEllerFjern);
+document.getElementById("knappNesteBilde").addEventListener("click", nesteBilde);
+document.getElementById("knappForrigeBilde").addEventListener("click", forrigeBilde);
 document.getElementById("knappSeFavoritter").addEventListener("click", visFavoritter);
 document.getElementById("favorittKnapp").addEventListener("click", visFavoritter);
 document.getElementById("favorittListe").addEventListener("change", huketAvEllerPaa);
