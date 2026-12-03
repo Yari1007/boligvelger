@@ -459,7 +459,6 @@ document.getElementById("knappRanger").addEventListener("click", visRangering);
 document.getElementById("rangeringListe").addEventListener("click", flyttBolig);
 document.getElementById("knappNeste").addEventListener("click", visOppsummering);
 document.getElementById("knappEndre").addEventListener("click", visRangering);
-document.getElementById("knappSendInn").addEventListener("click", function () {
 document.getElementById("knappEndreRangering").addEventListener("click", visRangering);
 document.getElementById("knappStartPaaNytt").addEventListener("click", startPaaNytt);
 
