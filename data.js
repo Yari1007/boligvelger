@@ -15,3 +15,13 @@ const boliger = [
 // Bygget har 5 etasjer og plass til 3 vinduer per etasje
 const etasjer = [5, 4, 3, 2, 1];
 const vinduerPerEtasje = 3;
+
+// Bilder på boligkortet. Lenke og lisens står i bilder/kilder.md
+const bilder = [
+  { fil: "bilder/stue.jpg", alt: "Stue med hvit sofa og store vinduer", fotograf: "Spacejoy", side: "Unsplash" },
+  { fil: "bilder/kjokken.jpg", alt: "Kjøkken med hvite og brune skap", fotograf: "Maria Orlova", side: "Unsplash" },
+  { fil: "bilder/soverom.jpg", alt: "Soverom med hvitt sengetøy", fotograf: "Point3D Commercial Imaging Ltd.", side: "Unsplash" },
+  { fil: "bilder/bad.jpg", alt: "Bad med vask, toalett og badekar", fotograf: "Point3D Commercial Imaging Ltd.", side: "Unsplash" },
+  { fil: "bilder/balkong.jpg", alt: "Balkong med to stoler og et lite bord", fotograf: "Elina Upmane", side: "Unsplash" },
+  { fil: "bilder/utsikt.jpg", alt: "Utsikt over byen", fotograf: "Marek Lumi", side: "Unsplash" }
+];
