@@ -1,4 +1,4 @@
-// Innsending: sjekk før man sender inn
+// Innsending: sjekk før man sender inn, og simulert BankID
 
 function sendInn() {
     const melding = document.getElementById("sjekkMelding");
@@ -10,7 +10,33 @@ function sendInn() {
     }
 
     melding.textContent = "";
-    visKvittering();
+    visBankId();
+}
+
+// To tilfeldige ord, sånn som BankID viser. Bare for å vise flyten.
+const ord1 = ["Grønn", "Rask", "Glad", "Stille", "Blå"];
+const ord2 = ["katt", "elv", "fjell", "båt", "skog"];
+
+function tilfeldig(liste) {
+    return liste[Math.floor(Math.random() * liste.length)];
+}
+
+function visBankId() {
+    document.getElementById("bankidReferanse").textContent = tilfeldig(ord1) + " " + tilfeldig(ord2);
+    const knapp = document.getElementById("knappBankId");
+    knapp.disabled = false;
+    knapp.textContent = "Jeg har bekreftet i appen";
+    visSkjerm("skjerm-bankid");
+}
+
+// Later som innloggingen tar litt tid, så går vi videre til kvitteringen
+function loggInn() {
+    const knapp = document.getElementById("knappBankId");
+    knapp.disabled = true;
+    knapp.textContent = "Logger inn ...";
+    setTimeout(visKvittering, 1500);
 }
 
 document.getElementById("knappSendInn").addEventListener("click", sendInn);
+document.getElementById("knappBankId").addEventListener("click", loggInn);
+document.getElementById("knappAvbrytBankId").addEventListener("click", visOppsummering);
