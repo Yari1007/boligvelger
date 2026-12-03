@@ -421,3 +421,8 @@ th {
 #sammenlignTabell tr.lik td {
  color: #707070;
 }
+/* Melding hvis noe mangler før innsending */
+.feilmelding {
+    color: #b3261e;
+    font-weight: bold;
+}
