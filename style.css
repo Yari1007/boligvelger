@@ -266,6 +266,21 @@ button:disabled {
   grid-row: 1 / -1;
 }
 
+/* Bilder på boligkortet */
+.bilder img {
+  display: block;
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 8px;
+  background-color: #e9e9e9;
+  margin-bottom: 8px;
+}
+
+.bilder .graa {
+  margin-top: 6px;
+}
+
 /* Tabeller (boligkort og sammenligning) */
 .tabell-ramme {
   overflow-x: auto;
