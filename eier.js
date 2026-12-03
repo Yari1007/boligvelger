@@ -19,7 +19,7 @@ for (let i = 0; i < boliger.length; i++) {
   const bolig = boliger[i];
   const tall = interesse[bolig.id];
   if (tall.nr1 + tall.nr2 + tall.nr3 !== bolig.interesserte) {
-  console.log("Tallene for " + bolig.id + " stemmer ikke med data.js");
+    console.log("Tallene for " + bolig.id + " stemmer ikke med data.js");
   }
 }
 
@@ -58,8 +58,7 @@ function tegnTabell() {
     });
   }
   
-  let html = "<tr><th>Leil.</th><th>Interesserte</th><th>Nr 1</th><th>Nr 2</th><th>Nr 3</
-th></tr>";
+  let html = "<tr><th>Leil.</th><th>Interesserte</th><th>Nr 1</th><th>Nr 2</th><th>Nr 3</th></tr>";
   for (let i = 0; i < liste.length; i++) {
     const bolig = liste[i];
     const tall = interesse[bolig.id];
