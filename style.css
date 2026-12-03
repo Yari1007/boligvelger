@@ -500,3 +500,9 @@ th {
     font-size: 22px;
     font-weight: bold;
 }
+
+/* Balkong i plantegningen */
+.plantegning .balkong {
+  grid-column: 1 / -1;
+  background-color: #eef7f0;
+}
