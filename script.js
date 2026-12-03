@@ -460,14 +460,6 @@ document.getElementById("rangeringListe").addEventListener("click", flyttBolig);
 document.getElementById("knappNeste").addEventListener("click", visOppsummering);
 document.getElementById("knappEndre").addEventListener("click", visRangering);
 document.getElementById("knappSendInn").addEventListener("click", function () {
-  if (rangering.length === 0) {
-    const melding = document.createElement("p");
-    melding.textContent = "Du må rangere minst én bolig før du kan sende inn.";
-    document.getElementById("oppsummeringListe").replaceChildren(melding);
-    return;
-  }
-  visKvittering();
-});
 document.getElementById("knappEndreRangering").addEventListener("click", visRangering);
 document.getElementById("knappStartPaaNytt").addEventListener("click", startPaaNytt);
 
