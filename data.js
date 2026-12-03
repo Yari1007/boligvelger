@@ -1,4 +1,5 @@
 // Eksempeldata for Lia Hageby. Priser er i millioner kroner.
+// balkong er i kvm (0 = ingen balkong), felleskost er kroner per måned
 // foran = hvor mange som står foran i køen og vil ha samme bolig
 const boliger = [
   { id: "1A", etasje: 1, rom: 2, kvm: 48, pris: 3.25, markedspris: 3.80, sol: "Morgen", utsikt: "Gårdsrom", foran: 1, interesserte: 5 },
@@ -10,7 +11,7 @@ const boliger = [
   { id: "4A", etasje: 4, rom: 3, kvm: 70, pris: 4.75, markedspris: 5.60, sol: "Kveld", utsikt: "Fjorden", foran: 6, interesserte: 14 },
   { id: "4B", etasje: 4, rom: 3, kvm: 68, pris: 4.60, markedspris: 5.45, sol: "Kveld", utsikt: "Mot vest", foran: 3, interesserte: 12 },
   { id: "5A", etasje: 5, rom: 4, kvm: 90, pris: 6.20, markedspris: 7.40, sol: "Hele dagen", utsikt: "Fjorden", foran: 9, interesserte: 15 }
-];
+]; 
 
 // Bygget har 5 etasjer og plass til 3 vinduer per etasje
 const etasjer = [5, 4, 3, 2, 1];
