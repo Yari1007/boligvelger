@@ -200,7 +200,15 @@ function visBolig(id) {
     }
   }
   plan += "<div>Bad</div>";
+  if (bolig.balkong > 0) {
+    plan += '<div class="balkong">Balkong</div>';
+  }
   document.getElementById("plantegning").innerHTML = plan;
+
+  let balkong = "Nei";
+  if (bolig.balkong > 0) {
+    balkong = bolig.balkong + " kvm";
+  }
 
   document.getElementById("boligFakta").innerHTML = "<table>" +
     "<tr><td>Størrelse</td><td><b>" + bolig.rom + " rom, " + bolig.kvm + " kvm, " + bolig.etasje + ". etg</b></td></tr>" +
@@ -209,8 +217,12 @@ function visBolig(id) {
     "<tr><td>Du sparer</td><td><b>ca. " + formaterKroner(beregnBesparelse(bolig)) + "</b></td></tr>" +
     "<tr><td>Sol</td><td>" + bolig.sol + "</td></tr>" +
     "<tr><td>Utsikt</td><td>" + bolig.utsikt + "</td></tr>" +
+    "<tr><td>Balkong</td><td>" + balkong + "</td></tr>" +
+    "<tr><td>Felleskostnader</td><td>" + formaterKroner(bolig.felleskost) + " per mnd</td></tr>" +
+    "<tr><td>Innflytting</td><td>" + bolig.innflytting + "</td></tr>" +
     "<tr><td>Kø</td><td>" + lagPrikk(bolig) + plassIKo(bolig) + "</td></tr>" +
     "</table>";
+  
       // Starter alltid på første bilde
   bildeNr = 0;
   visBilde();
