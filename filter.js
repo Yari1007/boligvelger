@@ -38,4 +38,52 @@ function markerFilter() {
   });
 }
 
-document.getElementById("filter").addEventListener("change", markerFilter);
+// Gir bare boligene som passer alle filtrene
+function synligeBoliger() {
+  const sol = document.getElementById("filterSol").value;
+  const utsikt = document.getElementById("filterUtsikt").value;
+  const etasje = document.getElementById("filterEtasje").value;
+
+  return boliger.filter(function (bolig) {
+    if (sol !== "" && bolig.sol !== sol) {
+      return false;
+    }
+    if (utsikt !== "" && bolig.utsikt !== utsikt) {
+      return false;
+    }
+    if (etasje !== "" && bolig.etasje !== Number(etasje)) {
+      return false;
+    }
+    return true;
+  });
+}
+
+// Kjøres hver gang et filter endres
+function brukFilter() {
+  markerFilter();
+
+  // Velger man etasje, vises leilighetene i den etasjen med en gang
+  const etasje = document.getElementById("filterEtasje").value;
+  if (etasje !== "") {
+    valgtEtasje = Number(etasje);
+  }
+  tegnBygg();
+
+  // Melding hvis ingen boliger passer
+  const melding = document.getElementById("ingenTreff");
+  if (synligeBoliger().length === 0) {
+    melding.style.display = "block";
+  } else {
+    melding.style.display = "none";
+  }
+}
+
+function nullstillFilter() {
+  document.getElementById("filterSol").value = "";
+  document.getElementById("filterUtsikt").value = "";
+  document.getElementById("filterEtasje").value = "";
+  brukFilter();
+}
+
+document.getElementById("filter").addEventListener("change", brukFilter);
+document.getElementById("knappNullstill").addEventListener("click", nullstillFilter);
