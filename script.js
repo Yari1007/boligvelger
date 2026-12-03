@@ -414,6 +414,8 @@ function startPaaNytt() {
   avkrysset = [];
   valgtEtasje = null;
   aktivBolig = null;
+    document.getElementById("samtykke").checked = false;
+  document.getElementById("knappSendInn").disabled = true;
   oppdaterFavorittKnapp();
   visSkjerm("skjerm-sms");
 }
@@ -461,5 +463,9 @@ document.getElementById("knappNeste").addEventListener("click", visOppsummering)
 document.getElementById("knappEndre").addEventListener("click", visRangering);
 document.getElementById("knappEndreRangering").addEventListener("click", visRangering);
 document.getElementById("knappStartPaaNytt").addEventListener("click", startPaaNytt);
-
+// Sende inn vriker først når kjøperen har huket av for personvern 
+document.getElementById("samtykke").addEventListener("change", function () {
+  const huketAv = document.getElementById("samtykke").checked;
+  document.getElementById("knappSendInn").disabled = !huketAv;
+});
 visSkjerm("skjerm-sms");
