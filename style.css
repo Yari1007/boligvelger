@@ -486,3 +486,17 @@ th {
   height: 22px;
   flex-shrink: 0;
 }
+
+/* Simulert BankID */
+.simulering {
+    background-color: #fff4d6;
+    border: 2px dashed #e8b923;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 14px;
+}
+
+.referanse {
+    font-size: 22px;
+    font-weight: bold;
+}
