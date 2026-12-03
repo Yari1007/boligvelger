@@ -99,8 +99,8 @@ function tegnBygg() {
 
   etasjer.forEach(function (etasje) {
     // Ledige leiligheter i denne etasjen
-    const ledige = boliger.filter(function (bolig) {
-      return bolig.etasje === etasje;
+    const ledige = synligeBoliger().filter(function (bolig) {
+    return bolig.etasje === etasje;
     });
 
     // Ledige vinduer får navnet på leiligheten, f.eks 3B
@@ -127,10 +127,12 @@ function tegnBygg() {
   let liste = "";
   if (valgtEtasje !== null) {
     liste = "<h2>Ledige i " + valgtEtasje + ". etasje</h2>";
-    boliger.forEach(function (bolig) {
+    let antall = 0;
+    synligeBoliger().forEach(function (bolig) {
       if (bolig.etasje !== valgtEtasje) {
         return;
       }
+      antall++;
       let lagret = "";
       if (favoritter.includes(bolig.id)) {
         lagret = '<br><span class="graa">Lagret</span>';
@@ -139,6 +141,9 @@ function tegnBygg() {
         "<span><b>Leil. " + bolig.id + '</b><br><span class="graa">' + bolig.rom + " rom, " + bolig.kvm + " kvm</span></span>" +
         "<span>" + formaterPris(bolig.pris) + lagret + "</span></button>";
     });
+    if (antall === 0) {
+      liste += '<p class="graa">Ingen i denne etasjen passer filteret.</p>';
+    }
   }
   document.getElementById("leilighetListe").innerHTML = liste;
 }
