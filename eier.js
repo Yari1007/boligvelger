@@ -47,10 +47,39 @@ function tegnGraf() {
   document.getElementById("eierGraf").innerHTML = html;
 }
 
+let sorterPopulaer = false;
+// Tabell med antall interesserte og hvor mange som har boligen som nr 1, 2 og 3
+function tegnTabell() {
+  // Kopi av listen, så rekkefølgen i data.js ikke endres
+  let liste = boliger.slice();
+  if (sorterPopulaer) {
+    liste.sort(function (a, b) {
+      return b.interesserte - a.interesserte;
+    });
+  }
+  
+  let html = "<tr><th>Leil.</th><th>Interesserte</th><th>Nr 1</th><th>Nr 2</th><th>Nr 3</
+th></tr>";
+  for (let i = 0; i < liste.length; i++) {
+    const bolig = liste[i];
+    const tall = interesse[bolig.id];
+    html += "<tr><td><b>" + bolig.id + "</b></td><td>" + bolig.interesserte + "</td><td>" +
+      tall.nr1 + "</td><td>" + tall.nr2 + "</td><td>" + tall.nr3 + "</td></tr>";
+  }
+  document.getElementById("eierTabell").innerHTML = html;
+  
+  if (sorterPopulaer) {
+    document.getElementById("knappSorter").textContent = "Sorter på leilighet";
+  } else {
+    document.getElementById("knappSorter").textContent = "Sorter på mest populær";
+  }
+}
+
 function visEier() {
   // Husker hvor man var, så Tilbake går dit
   skjermFoerEier = document.querySelector(".skjerm.vises").id;
   tegnGraf();
+  tegnTabell();
   visSkjerm("skjerm-eier");
   // Kjøperens meny skal ikke vises her
   document.getElementById("toppmeny").style.display = "none";
@@ -59,4 +88,9 @@ function visEier() {
 document.getElementById("knappEier").addEventListener("click", visEier);
 document.getElementById("knappTilbakeEier").addEventListener("click", function () {
   visSkjerm(skjermFoerEier);
+});
+
+document.getElementById("knappSorter").addEventListener("click", function () {
+  sorterPopulaer = !sorterPopulaer;
+  tegnTabell();
 });
