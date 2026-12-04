@@ -11,8 +11,7 @@ Prototypen: https://yari1007.github.io/boligvelger/
 | index.html | Alle skjermene i prototypen |
 | style.css | Utseendet |
 | data.js | Boligene og bildene |
-| script.js | Bytte skjerm, bygget, boligkortet, favoritter, sammenligning, 
-rangering og kvittering |
+| script.js | Bytte skjerm, bygget, boligkortet, favoritter, sammenligning, rangering og kvittering |
 | filter.js | Filter for sol, utsikt og etasje |
 | eier.js | Oversikten for EIER (graf og tabell) |
 | innsending.js | Sjekk før innsending og simulert BankID |
