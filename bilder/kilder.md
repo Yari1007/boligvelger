@@ -9,3 +9,4 @@ Alle bildene er eksempelbilder fra Unsplash, ikke fra Lia Hageby. De er gratis Ã
 | bad.jpg | Point3D Commercial Imaging Ltd. | https://unsplash.com/photos/a-bathroom-with-a-sink-toilet-and-bathtub-Qs3qFwayf60 | Unsplash License |
 | balkong.jpg | Elina Upmane | https://unsplash.com/photos/a-balcony-with-two-chairs-and-a-table-with-a-hat-on-it-py2CWTJsh9I | Unsplash License |
 | utsikt.jpg | Marek Lumi | https://unsplash.com/photos/a-view-of-a-city-from-a-distance-a9Rq6lM3svU | Unsplash License |
+| utsikt-lav.jpg | Note Thanun | https://unsplash.com/photos/a-window-with-a-view-of-a-city-PNF3yc3nTVo | Unsplash License |
