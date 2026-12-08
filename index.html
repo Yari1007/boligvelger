@@ -20,16 +20,17 @@
     <p class="graa midtstilt">torsdag 26. november</p>
     <h2>Meldinger</h2>
     <p class="graa">EIER</p>
-    <div class="sms">Hei! Nå kan du velge bolig i Lia Hageby. Fristen er 8. desember kl. 12. Åpne boligvelgeren her:</div>
+    <div class="sms">Hei! Nå kan du velge bolig i Lia Hageby.Fristen er <span class="fristTekst">18. desember kl. 12</span>. Åpne boligvelgeren her:</div>
     <button class="gronn bred" id="knappApne" type="button">Åpne boligvelgeren</button>
   </section>
 
   <!-- Skjerm 2: Slik fungerer valget -->
   <section class="skjerm" id="skjerm-info">
     <h1>Slik fungerer valget</h1>
+    <p class="nedtelling"></p>
     <div class="steg"><span class="nummer">1</span><p>Se på boligene og lagre de du liker.</p></div>
     <div class="steg"><span class="nummer">2</span><p>Ranger favorittene dine. Nr 1 er den du helst vil ha.</p></div>
-     <div class="steg"><span class="nummer">3</span><p>Send inn før fristen 8. desember. Valget er bindende hvis du får en av boligene.</p></div>
+     <div class="steg"><span class="nummer">3</span><p>Send inn før fristen <span class="fristTekst">18. desember kl. 12</span>.Valget er bindende hvis du får en av boligene.</p></div>
     <p><b>Du betaler ikke noe nå.</b> Du betaler først når kontrakten signeres.</p>
     <div class="boks gratt">
       <p><b>Plassen din i køen</b></p>
@@ -110,6 +111,7 @@
   <!-- Skjerm 7: Rangering -->
   <section class="skjerm" id="skjerm-rangering">
     <h1>Ranger favorittene</h1>
+    <p class="nedtelling"></p>
     <p class="graa">Flytt boligene opp og ned med pilene. De 3 øverste blir sendt inn.</p>
     <div id="rangeringListe"></div>
     <p class="graa"><span class="prikk gronnPrikk"></span>god sjanse <span class="prikk gulPrikk"></span>middels <span class="prikk rodPrikk"></span>liten</p>
@@ -137,7 +139,7 @@
       <input type="checkbox" id="samtykke">
       <span>Jeg har lest hvordan opplysningene mine brukes.</span>
     </label>
-       <p class="frist">Du kan endre rangeringen frem til <b>8. desember kl. 12</b>, også etter at du har sendt inn.</p>
+       <p class="frist">Du kan endre rangeringen frem til <b class="fristTekst">18. desember kl. 12</b>, også etter at du har sendt inn.</p>
           <p class="feilmelding" id="sjekkMelding"></p>
     <div class="rad">
       <button id="knappEndre" type="button">Endre</button>
@@ -168,11 +170,11 @@
     <h2>Hva skjer nå?</h2>
     <ol class="tidslinje">
       <li class="ferdig"><b>Sendt inn</b><br><span class="graa">I dag</span></li>
-      <li><b>8. desember kl. 12</b><br><span class="graa">Fristen. Frem til da kan du endre rangeringen.</span></li>
-      <li><b>15. desember</b><br><span class="graa">Boligene fordeles.</span></li>
+      <li><b class="fristTekst">18. desember kl. 12</b><br><span class="graa">Fristen. Frem til da kan du endre rangeringen.</span></li>
+      <li><b>Etter fristen</b><br><span class="graa">Boligene fordeles etter plass i køen.</span></li>
       <li><b>SMS til deg</b><br><span class="graa">Du får vite hvilken bolig du fikk, eller at du ikke fikk noen denne gangen.</span></li>
     </ol>
-    <button class="bred" id="knappEndreRangering" type="button">Endre rangering (frem til 8. des.)</button>
+    <button class="bred" id="knappEndreRangering" type="button">Endre rangering (frem til fristen)</button>
   </section>
   
   <!-- Skjerm for EIER, kjøperen ser ikke denne -->
@@ -200,6 +202,7 @@
 
 <script src="data.js"></script>
 <script src="script.js"></script>
+<script src="nedtelling.js"></script>
 <script src="lagring.js"></script>
 <script src="innsending.js"></script>
 <script src="filter.js"></script>
