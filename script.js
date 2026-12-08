@@ -159,12 +159,20 @@ let bildeNr = 0;
 
 // Viser bildet med nummer bildeNr og hvem som har tatt det
 function visBilde() {
-  const bilde = bilder[bildeNr];
+  let bilde = bilder[bildeNr];
+  let ekstra = "";
+  // 1. og 2. etasje får et annet utsiktsbilde enn de høye etasjene
+  if (bilde.fil === "bilder/utsikt.jpg" && aktivBolig !== null) {
+    if (aktivBolig.etasje <= 2) {
+      bilde = utsiktLav;
+    }
+    ekstra = " Eksempel på utsikt fra " + aktivBolig.etasje + ". etasje.";
+  }
   const img = document.getElementById("boligBilde");
   img.src = bilde.fil;
   img.alt = bilde.alt;
   document.getElementById("bildeTekst").textContent =
-    "Bilde " + (bildeNr + 1) + " av " + bilder.length + ". Foto: " + bilde.fotograf + ", " + bilde.side + ". Eksempelbilder.";
+   "Bilde " + (bildeNr + 1) + " av " + bilder.length + ". Foto: " + bilde.fotograf + ", " + bilde.side + ". Eksempelbilder." + ekstra;
 }
 
 function nesteBilde() {
