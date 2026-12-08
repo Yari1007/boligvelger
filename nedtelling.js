@@ -1,7 +1,6 @@
 // Fristen og hvor lang tid det er igjen
 // EIER setter fristen på sin side, da ligger den i nettleseren.
-// Er den ikke satt, er fristen 14 dager frem i tid kl 12, så prototypen alltid
-kan testes.
+// Er den ikke satt, er fristen 14 dager frem i tid kl 12, så prototypen alltid kan testes.
 const maaneder = ["januar", "februar", "mars", "april", "mai", "juni", "juli",
 "august", "september", "oktober", "november", "desember"];
 function hentFrist() {
