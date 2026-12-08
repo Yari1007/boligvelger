@@ -27,3 +27,6 @@ const bilder = [
   { fil: "bilder/balkong.jpg", alt: "Balkong med to stoler og et lite bord", fotograf: "Elina Upmane", side: "Unsplash" },
   { fil: "bilder/utsikt.jpg", alt: "Utsikt over byen", fotograf: "Marek Lumi", side: "Unsplash" }
 ];
+
+// Utsiktsbilde for 1. og 2. etasje, så bildet passer etasjen
+const utsiktLav = { fil: "bilder/utsikt-lav.jpg", alt: "Utsikt fra lav etasje mot en bakgård", fotograf: "Note Thanun", side: "Unsplash" };
