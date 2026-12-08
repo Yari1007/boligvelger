@@ -552,3 +552,11 @@ input:focus-visible {
  outline-offset: 2px;
 }
 
+/* Nedtelling til fristen */
+.nedtelling {
+background-color: #fff4d6;
+border-radius: 8px;
+padding: 6px 10px;
+font-weight: bold;
+}
+
