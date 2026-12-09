@@ -141,6 +141,9 @@
       <span>Jeg har lest hvordan opplysningene mine brukes.</span>
     </label>
        <p class="frist">Du kan endre rangeringen frem til <b class="fristTekst">18. desember kl. 12</b>, også etter at du har sendt inn.</p>
+    <div class="boks fristUte" style="display: none;">
+    <p><b>Fristen er ute.</b> Du kan ikke endre eller sende inn lenger. Valget du har sendt inn gjelder, og du får SMS når boligene er fordelt.</p>
+</div>
           <p class="feilmelding" id="sjekkMelding"></p>
     <div class="rad">
       <button id="knappEndre" type="button">Endre</button>
@@ -175,6 +178,9 @@
       <li><b>Etter fristen</b><br><span class="graa">Boligene fordeles etter plass i køen.</span></li>
       <li><b>SMS til deg</b><br><span class="graa">Du får vite hvilken bolig du fikk, eller at du ikke fikk noen denne gangen.</span></li>
     </ol>
+<div class="boks fristUte" style="display: none;">
+    <p><b>Fristen er ute.</b> Rangeringen kan ikke endres lenger. Dette er valget du sendte inn.</p>
+</div>
     <button class="bred" id="knappEndreRangering" type="button">Endre rangering (frem til fristen)</button>
   </section>
   
@@ -213,6 +219,7 @@
 
 <script src="data.js"></script>
 <script src="script.js"></script>
+<script src="laas.js"></script>
 <script src="salg.js"></script>
 <script src="kjopere.js"></script>
 <script src="nedtelling.js"></script>
