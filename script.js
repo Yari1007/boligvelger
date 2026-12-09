@@ -480,7 +480,7 @@ function startPaaNytt() {
 
 document.getElementById("knappApne").addEventListener("click", function () {
   //Er salget stengt av EIER, kommer kjøperen ikke inn
-  if (localStorage.getItem("boligvelger-salg") == "strengt") {
+  if (localStorage.getItem("boligvelger-salg") == "stengt") {
     document.getElementById("salgStengt").style.display="block";
     return;
   }
