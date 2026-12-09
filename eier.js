@@ -79,6 +79,7 @@ function visEier() {
   skjermFoerEier = document.querySelector(".skjerm.vises").id;
   tegnGraf();
   tegnTabell();
+  visSalg();
   visSkjerm("skjerm-eier");
   // Kjøperens meny skal ikke vises her
   document.getElementById("toppmeny").style.display = "none";
