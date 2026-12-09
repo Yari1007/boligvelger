@@ -479,8 +479,15 @@ function startPaaNytt() {
 // ---------- Knapper ----------
 
 document.getElementById("knappApne").addEventListener("click", function () {
+  //Er salget stengt av EIER, kommer kjøperen ikke inn
+  if (localStorage.getItem("boligvelger-salg") == "strengt") {
+    document.getElementById("salgStengt").style.display="block";
+    return;
+  }
+  document.getElementById("salgStengt").style.display = "none";
   visSkjerm("skjerm-info");
 });
+
 document.getElementById("knappStart").addEventListener("click", visBygg);
 
 document.getElementById("bygg").addEventListener("click", function (hendelse) {
