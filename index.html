@@ -174,6 +174,7 @@
     <h2>Hva skjer nå?</h2>
     <ol class="tidslinje">
       <li class="ferdig"><b>Sendt inn</b><br><span class="graa">I dag</span></li>
+      <li><b>Dagen før fristen</b><br><span class="graa">Du får en påminnelse på SMS.</span> <button class="lenke" id="knappSePaaminnelse" type="button">Se SMSen</button></li>
       <li><b class="fristTekst">18. desember kl. 12</b><br><span class="graa">Fristen. Frem til da kan du endre rangeringen.</span></li>
       <li><b>Etter fristen</b><br><span class="graa">Boligene fordeles etter plass i køen.</span></li>
       <li><b>SMS til deg</b><br><span class="graa">Du får vite hvilken bolig du fikk, eller at du ikke fikk noen denne gangen.</span></li>
@@ -183,6 +184,18 @@
 </div>
     <button class="bred" id="knappEndreRangering" type="button">Endre rangering (frem til fristen)</button>
   </section>
+
+  <!-- Påminnelse på SMS dagen før fristen (simulert) -->
+<section class="skjerm" id="skjerm-paaminnelse">
+<p class="simulering">Eksempel på SMS-en kjøperen får dagen før fristen.</p>
+<h2>Meldinger</h2>
+<p class="graa">EIER</p>
+<div class="sms" id="paaminnelseTekst"></div>
+<button class="gronn bred" id="knappApneFraSms" type="button">Åpne
+boligvelgeren</button>
+<button class="lenke" id="knappTilbakeKvittering" type="button">&lt; Tilbake
+til kvitteringen</button>
+</section>
   
   <!-- Skjerm for EIER, kjøperen ser ikke denne -->
   <section class="skjerm" id="skjerm-eier">
