@@ -576,3 +576,8 @@ font-weight: bold;
   border: 2px solid #333;
   border-radius: 8px;
 }
+/* Melding når fristen er ute */
+.fristUte {
+    background-color: #fde2e1;
+    border-color: #b3261e;
+}
