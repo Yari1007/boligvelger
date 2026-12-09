@@ -2,7 +2,11 @@
 
 function sendInn() {
     const melding = document.getElementById("sjekkMelding");
-
+// Etter fristen kan man ikke sende inn
+if (fristErUte()) {
+    melding.textContent = "Fristen er ute, så valget kan ikke sendes inn.";
+    return;
+}
     // Må ha minst 1 bolig i rangeringen
     if (rangering.length === 0) {
         melding.textContent = "Du har ingen boliger i rangeringen. Lagre minst 1 bolig og ranger den før du sender inn.";
