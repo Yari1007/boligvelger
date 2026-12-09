@@ -7,6 +7,8 @@ Kjøper på mobil > boligvelgeren (nettsiden) > innlogging med BankID > innsendi
 
 ![Dataflyt](dataflyt.png)
 
+![Dataflyt for EIER i sprint 2](dataflyt-sprint2.png)
+
 ## Trusler (STRIDE)
 Sannsynlighet og konsekvens: lav, middels eller høy.
 
