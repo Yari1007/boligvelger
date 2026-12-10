@@ -95,24 +95,26 @@ document.getElementById("knappSorter").addEventListener("click", function () {
   tegnTabell();
 });
 
-//------Fordeling (test)-------
-// Bruker fordelBoliger() fra fordeling.js og viser resultater i en tabell
-function visfordeling() {
-  const oppsummering = document.getElementById("fordelingOppsumering");
-  if (typeof fordelingBoliger !== "function") {
-    oppsumering.textContent = "Fordeling er ikke lagt inn ennå.";
+// ---------- Fordeling (test) ----------
+// Bruker fordelBoliger() fra fordeling.js og viser resultatet i en tabell
+function visFordeling() {
+  const oppsummering = document.getElementById("fordelingOppsummering");
+  if (typeof fordelBoliger !== "function") {
+    oppsummering.textContent = "Fordelingen er ikke lagt inn ennå.";
     return;
   }
 
-  const resultat = fordelingBoliger();
+  const resultat = fordelBoliger();
   let antallNr1 = 0;
   let utenBolig = 0;
-  let html = "<tr><th>kjøper</th>Plass i køen</th><th>Bolig</th><th>Valg</th></tr>";
-  for (let i = 0; i < resultat.Length; i++){
+  let html = "<tr><th>Kjøper</th><th>Plass i køen</th><th>Bolig</th><th>Valg</th></tr>";
+  
+  for (let i = 0; i < resultat.length; i++) {
     const rad = resultat[i];
     if (rad.valg === 1) {
       antallNr1++;
     }
+    
     if (rad.bolig === null) {
       utenBolig++;
       html += '<tr class="ingenBolig"><td>' + rad.kjoper + "</td><td>" + rad.plass + "</td><td>Ingen</td><td>-</td></tr>";
@@ -121,6 +123,7 @@ function visfordeling() {
     }
   }
   document.getElementById("fordelingTabell").innerHTML = html;
-  oppsummering.textContent = antallNr1 + " av " + resultat.length + " kjøpere fikk førstevalget sitt." + utenBolig + " fikk ingen av sine 3.";
+  oppsummering.textContent = antallNr1 + " av " + resultat.length + " kjøpere fikk førstevalget sitt. " + utenBolig + " fikk ingen av sine 3.";
 }
+
 document.getElementById("knappFordel").addEventListener("click", visFordeling);
