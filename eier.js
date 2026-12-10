@@ -94,3 +94,33 @@ document.getElementById("knappSorter").addEventListener("click", function () {
   sorterPopulaer = !sorterPopulaer;
   tegnTabell();
 });
+
+//------Fordeling (test)-------
+// Bruker fordelBoliger() fra fordeling.js og viser resultater i en tabell
+function visfordeling() {
+  const oppsummering = document.getElementById("fordelingOppsumering");
+  if (typeof fordelingBoliger !== "function") {
+    oppsumering.textContent = "Fordeling er ikke lagt inn ennå.";
+    return;
+  }
+
+  const resultat = fordelingBoliger();
+  let antallNr1 = 0;
+  let utenBolig = 0;
+  let html = "<tr><th>kjøper</th>Plass i køen</th><th>Bolig</th><th>Valg</th></tr>";
+  for (let i = 0; i < resultat.Length; i++){
+    const rad = resultat[i];
+    if (rad.valg === 1) {
+      antallNr1++;
+    }
+    if (rad.bolig === null) {
+      utenBolig++;
+      html += '<tr class="ingenBolig"><td>' + rad.kjoper + "</td><td>" + rad.plass + "</td><td>Ingen</td><td>-</td></tr>";
+    } else {
+      html += "<tr><td>" + rad.kjoper + "</td><td>" + rad.plass + "</td><td><b>" + rad.bolig + "</b></td><td>nr " + rad.valg + "</td></tr>";
+    }
+  }
+  document.getElementById("fordelingTabell").innerHTML = html;
+  oppsummering.textContent = antallNr1 + " av " + resultat.length + " kjøpere fikk førstevalget sitt." + utenBolig + " fikk ingen av sine 3.";
+}
+document.getElementById("knappFordel").addEventListener("click", visFordeling);
