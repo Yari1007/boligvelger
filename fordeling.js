@@ -28,3 +28,14 @@ function fordelBoliger() {
   });
   return resultat;
 }
+
+// Skjermen med eksempel på fordelingen
+document.getElementById("knappSeFordeling").addEventListener("click", function () {
+  visSkjerm("skjerm-fordeling");
+});
+document.getElementById("knappTilbakeInfo").addEventListener("click", function () {
+  visSkjerm("skjerm-info");
+});
+document.getElementById("knappForstaatt").addEventListener("click", function () {
+  visSkjerm("skjerm-info");
+});
