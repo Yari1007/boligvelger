@@ -38,6 +38,33 @@ function beregnBesparelse(bolig) {
   return Math.round((bolig.markedspris - bolig.pris) * 1000) * 1000;
 }
 
+// Kort forklaring av prisen, maks 2 setninger
+function prisForklaring(bolig) {
+  let grunner = [];
+  if (bolig.etasje >= 4) {
+    grunner.push("høy etasje");
+  }
+  if (bolig.sol === "Hele dagen") {
+    grunner.push("sol hele dagen");
+  } else if (bolig.sol === "Kveld") {
+    grunner.push("kveldssol");
+  }
+  if (bolig.utsikt === "Fjorden" || bolig.utsikt === "Skogen") {
+    grunner.push("utsikt mot " + bolig.utsikt.toLowerCase());
+  }
+  const slutt = " Etasje, sol og utsikt er det som gjør mest forskjell på prisene i bygget.";
+  if (grunner.length === 0) {
+    return "Denne boligen ligger lavere og har mindre sol og utsikt enn mange av de andre, og det gjør prisen lavere." + slutt;
+  }
+  let liste = grunner[0];
+  if (grunner.length === 2) {
+    liste = grunner[0] + " og " + grunner[1];
+  } else if (grunner.length === 3) {
+    liste = grunner[0] + ", " + grunner[1] + " og " + grunner[2];
+  }
+  return "Denne boligen har " + liste + ", og det gjør prisen høyere." + slutt;
+}
+
 // Fargen på prikken styres av hvor mange som står foran i køen
 function finnSjanse(bolig) {
   if (bolig.foran === 0) {
