@@ -85,7 +85,10 @@ function visEier() {
   document.getElementById("toppmeny").style.display = "none";
 }
 
-document.getElementById("knappEier").addEventListener("click", visEier);
+// For EIER går til innloggingen først (eierlogin.js)
+document.getElementById("knappEier").addEventListener("click", function () {
+    visEierInnlogging();
+});
 document.getElementById("knappTilbakeEier").addEventListener("click", function () {
   visSkjerm(skjermFoerEier);
 });
