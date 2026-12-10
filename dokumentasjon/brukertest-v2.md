@@ -64,10 +64,9 @@ Samtykke: Ja.
 
 - **Hvor trygg følte du deg da du sendte inn, og hvorfor?** Testpersonen ga 4 av 5. Bekreftelsen viste at valget var sendt inn, men personen var usikker på når svaret ville komme.
 - **Var det noe som var vanskelig å forstå?** Testpersonen trodde først at boligene ble rangert i samme rekkefølge som de ble lagret. Personen fant ut av rangeringen på egen hånd.
-- **Var det noe du savnet?** Testpersonen ønsket å se datoen for boligfordelingen på kvitteringen.
-- **Hva tror du skjer etter at du har sendt inn?** Testpersonen trodde at boligønskene blir behandlet i kørekkefølge, og at det kommer en melding om eventuell tildeling.
-
-Det ble ikke gitt hjelp. Testpersonen gjennomførte alle tre oppgavene på egen hånd. Ingen ordrette sitater ble notert.
+- **Var det noe du savnet?** Nei
+- **Hva tror du skjer etter at du har sendt inn?** at Testpersonen mottar bekreftelse på boligønskene. 
+Det ble ikke gitt hjelp. Testpersonen gjennomførte alle tre oppgavene på egen hånd. Ingen sitater ble notert.
 
 ### D2 – Fateme
 
