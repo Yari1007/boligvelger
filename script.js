@@ -263,6 +263,7 @@ function visBolig(id) {
   visBilde();
   
   oppdaterLagreKnapp();
+  document.getElementById("prisForklaring").textContent = prisForklaring(bolig);
   visSkjerm("skjerm-bolig");
 }
 
