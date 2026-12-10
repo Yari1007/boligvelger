@@ -220,6 +220,7 @@ til kvitteringen</button>
   <!-- Skjerm for EIER, kjøperen ser ikke denne -->
   <section class="skjerm" id="skjerm-eier">
   <button class="lenke" id="knappTilbakeEier" type="button">&lt; Tilbake</button>
+  <button class="lenke" id="knappLoggUtEier" type="button">Logg ut</button>
   <h1>Interesse per leilighet</h1>
   <p class="graa">For megler hos EIER. Tallene er eksempler.</p>
    <h2>Salget</h2> 
@@ -247,6 +248,23 @@ til kvitteringen</button>
   <p id="fordelingOppsummering"></p>
   <div class="tabell-ramme"><table id="fordelingTabell"></table></div>
   </section>
+
+  <!-- Innlogging for megler hos EIER (simulert) -->
+<section class="skjerm" id="skjerm-eierlogin">
+  <p class="simulering">Simulering. Bruk demobrukeren under, ikke ekte passord.</p>
+  <h1>Logg inn for EIER</h1>
+  <p class="graa">Oversikten er bare for meglere hos EIER.</p>
+  <label class="felt">Brukernavn
+    <input type="text" id="eierBruker" autocomplete="off">
+  </label>
+  <label class="felt">Kode
+    <input type="password" id="eierKode" autocomplete="off">
+  </label>
+  <p class="graa">Demo: brukernavn megler, kode 1234</p>
+  <p class="feilmelding" id="eierLoginMelding"></p>
+  <button class="gronn bred" id="knappLoggInnEier" type="button">Logg inn</button>
+  <button class="lenke" id="knappAvbrytEier" type="button">Avbryt</button>
+</section>
   
   <div class="bunn">
     <span>Prototype v2. Boliger, priser og tall er eksempler.</span>
