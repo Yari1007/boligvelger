@@ -586,3 +586,21 @@ font-weight: bold;
 #fordelingTabell tr.ingenBolig td {
   color: #707070;
 }
+
+/* Felt på innloggingen for EIER */
+.felt {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.felt input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 4px;
+    padding: 10px;
+    font-size: 16px;
+    border: 2px solid #333;
+    border-radius: 8px;
+}
