@@ -581,3 +581,8 @@ font-weight: bold;
     background-color: #fde2e1;
     border-color: #b3261e;
 }
+
+/*Kjøpere som ikke fikk noen bolig i fordelingen */
+#fordelingTabell tr.ingenBolig td {
+  color: #707070;
+}
