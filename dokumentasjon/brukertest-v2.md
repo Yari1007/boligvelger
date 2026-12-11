@@ -34,9 +34,6 @@ Trygghet ved innsending (1 til 5): snitt 3,93 av 5 (7 svar).
 - D7: «Jeg er nummer 7, så det er seks foran meg?»
 - D7: «Å, man flytter dem med pilene.»
 
-## Hva endringene fra v1 betydde
-
-I v1 forsto 2 av 6 begrepet ansiennitet.  En deltaker var usikker på om kønummeret gjaldt én bolig eller alle. I v2 var snittiden for rangering ca. 3 minutter og 14 sekunder, og den ble ikke målt i v1. I v2 ga sju deltakere en gjennomsnittlig trygghetsskår på 3,93 av 5.
 
 ## Begrensninger
 
@@ -44,7 +41,7 @@ Vi mottok åtte testnotater. En deltaker testet på PC. Svar markert med «Ja» 
 
 ## Hva endringene fra v1 betydde
 
-I v1 forsto 2 av 6 begrepet ansiennitet. I v2 klarte sju deltakere oppgaven om køplass uten hjelp, og tre brukte under ett minutt. Å lagre og rangere tre boliger tok i snitt 3 minutter og 14 sekunder i v2, mens tiden ikke ble målt i v1. I v1 reagerte 8 av 8 på bindingen. I v2 var tryggheten ved innsending i snitt 3,93 av 5, men siden målingene var ulike, kan vi ikke si hvor mye tryggheten endret seg.
+I v1 forsto 2 av 6 begrepet ansiennitet. I v2 klarte sju deltakere oppgaven om køplass uten hjelp, og tre brukte under ett minutt. Å lagre og rangere tre boliger tok i snitt 3 minutter og 14 sekunder i v2, mens tiden ikke ble målt i v1. I v1 reagerte 8 av 8 på bindingen. I v2 var tryggheten ved innsending i snitt 3,93 av 5.
 
 ## Testnotater per person
 
