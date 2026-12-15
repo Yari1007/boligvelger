@@ -607,3 +607,9 @@ font-weight: bold;
     border: 2px solid #333;
     border-radius: 8px;
 }
+
+/* Plassen i køen øverst på boligkortet */
+.kolinje {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+}
