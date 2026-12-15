@@ -223,7 +223,8 @@ function visBolig(id) {
   const bolig = aktivBolig;
 
   document.getElementById("boligTittel").textContent = "Leilighet " + bolig.id;
-
+// Plassen i køen øverst, så kjøperen ser den med en gang
+document.getElementById("boligKo").innerHTML = lagPrikk(bolig) + "<b>" + plassIKo(bolig) + "</b> i køen for denne boligen";
   // Enkel plantegning: stue til venstre, soverom og bad til høyre
   const soverom = bolig.rom - 1;
   let plan = '<div class="stue">Stue/kjøkken</div>';
@@ -255,7 +256,6 @@ function visBolig(id) {
     "<tr><td>Balkong</td><td>" + balkong + "</td></tr>" +
     "<tr><td>Felleskostnader</td><td>" + formaterKroner(bolig.felleskost) + " per mnd</td></tr>" +
     "<tr><td>Innflytting</td><td>" + bolig.innflytting + "</td></tr>" +
-    "<tr><td>Kø</td><td>" + lagPrikk(bolig) + plassIKo(bolig) + "</td></tr>" +
     "</table>";
   
       // Starter alltid på første bilde
