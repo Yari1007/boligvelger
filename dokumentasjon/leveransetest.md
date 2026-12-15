@@ -1,6 +1,6 @@
 # Leveransetest for Boligvelgeren
 
-Leveransetesten sjekker at prototypen gjør det akseptkriteriene i backloggen sier, for sprint 1 og sprint 2. Den kjøres på den ferdige løsningen på [https://yari1007.github.io/boligvelger/](https://yari1007.github.io/boligvelger/), både på mobil og PC.
+Leveransetesten sjekker at prototypen gjør det akseptkriteriene i backloggen sier, for sprint 1, 2 og 3. I sprint 3 kjøres hele testen på nytt på v3.1 av product owner. Den kjøres på den ferdige løsningen på [https://yari1007.github.io/boligvelger/](https://yari1007.github.io/boligvelger/), både på mobil og PC.
 
 Slik fyller du inn: skriv OK eller Feil i kolonnen Mobil og PC. Er noe feil, skriv kort hva som skjedde under Kommentar og si fra til den som laget delen. Når feilen er rettet, tester du på nytt og skriver OK (rettet) og datoen.
 
@@ -64,6 +64,21 @@ Nettleser og mobil: Google Chrome (PC) og iPhone (mobil)
 | 2.16 | Slik blir boligene fordelt | Lenke fra «Slik fungerer valget» til et eksempel med 3 kjøpere | Trykk lenken under Start-knappen | OK | OK | |
 | 2.17 | Utsikt | Lave etasjer viser et annet utsiktsbilde enn høye | Åpne 1A og 5A og bla til utsiktsbildet | OK | OK | |
 | 2.18 | Personvern for EIER | EIER-siden viser kjøpernummer, ikke navn, og har en kort tekst om personvern | Se oversikten for EIER og fordelingen | OK | OK | |
+
+## Sprint 3
+
+| Nr | Funksjon | Krav | Slik tester du | Mobil | PC | Kommentar |
+| --- | --- | --- | --- | --- | --- | --- |
+| 3.1 | Rangering | Pilene viser Opp og Ned, og boligen flytter seg når man trykker | Lagre 3 boliger, gå til rangeringen og flytt nr 3 opp | | | |
+| 3.2 | Rangering | Hjelpeteksten over listen forklarer hvordan man flytter en bolig | Les den grå teksten over listen | | | |
+| 3.3 | Boligkort | Plassen i køen står rett under navnet på boligen, med prikken | Åpne 2C og se under overskriften | | | |
+| 3.4 | Boligkort | Teksten sier at nummeret gjelder denne boligen, og nummeret er det samme som i rangeringen | Åpne 1B, les teksten og sammenlign med rangeringen | | | |
+
+## Godkjenning fra product owner
+
+Testet av product owner:  
+Dato:  
+Godkjent:  
 
 ## Oppsummering
 
