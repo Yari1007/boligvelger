@@ -223,8 +223,10 @@ function visBolig(id) {
   const bolig = aktivBolig;
 
   document.getElementById("boligTittel").textContent = "Leilighet " + bolig.id;
-// Plassen i køen øverst, så kjøperen ser den med en gang
-document.getElementById("boligKo").innerHTML = lagPrikk(bolig) + "<b>" + plassIKo(bolig) + "</b> i køen for denne boligen";
+
+  // Plassen i køen øverst, så kjøperen ser den med en gang
+  document.getElementById("boligKo").innerHTML = lagPrikk(bolig) + "<b>" + plassIKo(bolig) + "</b> i køen for denne boligen";
+
   // Enkel plantegning: stue til venstre, soverom og bad til høyre
   const soverom = bolig.rom - 1;
   let plan = '<div class="stue">Stue/kjøkken</div>';
