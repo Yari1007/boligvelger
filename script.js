@@ -436,8 +436,8 @@ function visRangering() {
       '<span class="info"><b>Leil. ' + bolig.id + "</b>, " + formaterPris(bolig.pris) +
       '<br><span class="graa">' + lagPrikk(bolig) + plassIKo(bolig) + "</span></span>" +
       '<span class="piler">' +
-      '<button type="button" data-retning="opp" data-plass="' + i + '" aria-label="Flytt opp"' + oppAv + ">▲</button>" +
-      '<button type="button" data-retning="ned" data-plass="' + i + '" aria-label="Flytt ned"' + nedAv + ">▼</button>" +
+      '<button type="button" data-retning="opp" data-plass="' + i + '" aria-label="Flytt leilighet ' + bolig.id + ' opp"' + oppAv + ">▲ Opp</button>" +
+      '<button type="button" data-retning="ned" data-plass="' + i + '" aria-label="Flytt leilighet ' + bolig.id + ' ned"' + nedAv + ">▼ Ned</button>" +
       "</span></div>";
   }
   document.getElementById("rangeringListe").innerHTML = html;
