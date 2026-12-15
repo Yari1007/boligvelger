@@ -358,7 +358,10 @@ th {
 
 .piler button {
   min-height: 44px;
-  padding: 2px 10px;
+  min-width: 76px;
+  padding: 4px 10px;
+  font-size: 1rem;
+  font-weight: bold;
 }
 
 .topp3 {
