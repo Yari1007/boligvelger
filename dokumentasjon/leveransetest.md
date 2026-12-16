@@ -69,20 +69,20 @@ Nettleser og mobil: Google Chrome (PC) og iPhone (mobil)
 
 | Nr | Funksjon | Krav | Slik tester du | Mobil | PC | Kommentar |
 | --- | --- | --- | --- | --- | --- | --- |
-| 3.1 | Rangering | Pilene viser Opp og Ned, og boligen flytter seg når man trykker | Lagre 3 boliger, gå til rangeringen og flytt nr 3 opp | | | |
-| 3.2 | Rangering | Hjelpeteksten over listen forklarer hvordan man flytter en bolig | Les den grå teksten over listen | | | |
-| 3.3 | Boligkort | Plassen i køen står rett under navnet på boligen, med prikken | Åpne 2C og se under overskriften | | | |
-| 3.4 | Boligkort | Teksten sier at nummeret gjelder denne boligen, og nummeret er det samme som i rangeringen | Åpne 1B, les teksten og sammenlign med rangeringen | | | |
+| 3.1 | Rangering | Pilene viser Opp og Ned, og boligen flytter seg når man trykker | Lagre 3 boliger, gå til rangeringen og flytt nr 3 opp | OK | OK | |
+| 3.2 | Rangering | Hjelpeteksten over listen forklarer hvordan man flytter en bolig | Les den grå teksten over listen | OK | OK | |
+| 3.3 | Boligkort | Plassen i køen står rett under navnet på boligen, med prikken | Åpne 2C og se under overskriften | OK | OK | |
+| 3.4 | Boligkort | Teksten sier at nummeret gjelder denne boligen, og nummeret er det samme som i rangeringen | Åpne 1B, les teksten og sammenlign med rangeringen | OK | OK | |
 
 ## Godkjenning fra product owner
 
-Testet av product owner:  
-Dato:  
-Godkjent:  
+Testet av product owner: Ahmad Yar Choudhary  
+Dato: 15.12.2026 - 16.12.2026  
+Godkjent: Ja. Hele testen ble kjørt på nytt på v3.1, på mobil og PC, og alle radene var OK.
 
 ## Oppsummering
 
-Antall krav testet: 45  
-Antall OK første gang: 44  
+Antall krav testet: 49 (45 fra sprint 1 og 2, 4 nye i sprint 3)  
+Antall OK første gang: 48  
 Antall feil som ble rettet: 1  
 Feil som ikke er rettet: 0
